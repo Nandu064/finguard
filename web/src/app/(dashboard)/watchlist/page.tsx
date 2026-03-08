@@ -17,15 +17,15 @@ function PriceBar({ high, low, current }: { high: number; low: number; current: 
   const range = high - low
   const pct = range > 0 ? ((current - low) / range) * 100 : 50
   return (
-    <div className="flex items-center gap-2 w-36">
-      <span className="text-[10px] text-gray-600 w-10 text-right font-mono">{low.toFixed(0)}</span>
+    <div className="flex items-center gap-2 w-24 sm:w-36">
+      <span className="text-[10px] text-gray-600 w-8 sm:w-10 text-right font-mono">{low.toFixed(0)}</span>
       <div className="flex-1 h-1.5 bg-gray-800 rounded-full relative">
         <div
           className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-indigo-400 shadow-sm shadow-indigo-400/50"
           style={{ left: `calc(${Math.min(Math.max(pct, 0), 100)}% - 4px)` }}
         />
       </div>
-      <span className="text-[10px] text-gray-600 w-10 font-mono">{high.toFixed(0)}</span>
+      <span className="text-[10px] text-gray-600 w-8 sm:w-10 font-mono">{high.toFixed(0)}</span>
     </div>
   )
 }
@@ -38,13 +38,11 @@ export default function WatchlistPage() {
   const [input, setInput] = useState('')
   const [addError, setAddError] = useState('')
 
-  // Modal state
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null)
   const [modalPeriod, setModalPeriod] = useState('6mo')
 
   const tickers = (watchlist ?? []).map((w: { ticker: string }) => w.ticker)
   const { data: prices, isLoading: loadingPrices, isError: pricesError } = useCurrentPrices(tickers)
-
   const priceMap = Object.fromEntries((prices ?? []).map((p) => [p.ticker, p]))
 
   function handleAdd(e: React.FormEvent) {
@@ -61,10 +59,6 @@ export default function WatchlistPage() {
   function openModal(ticker: string) {
     setSelectedTicker(ticker)
     setModalPeriod('6mo')
-  }
-
-  function closeModal() {
-    setSelectedTicker(null)
   }
 
   return (
@@ -104,11 +98,13 @@ export default function WatchlistPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-800">
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Ticker</th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Price</th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Change</th>
-                  <th className="px-6 py-3 text-center text-xs font-medium text-gray-400 uppercase tracking-wider">52W Range</th>
-                  <th className="px-6 py-3" />
+                  <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Ticker</th>
+                  <th className="px-4 md:px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Price</th>
+                  {/* Change hidden on mobile */}
+                  <th className="hidden sm:table-cell px-4 md:px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Change</th>
+                  {/* 52W Range hidden on mobile */}
+                  <th className="hidden sm:table-cell px-4 md:px-6 py-3 text-center text-xs font-medium text-gray-400 uppercase tracking-wider">52W Range</th>
+                  <th className="px-4 md:px-6 py-3" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-800/50">
@@ -121,19 +117,20 @@ export default function WatchlistPage() {
                       onClick={() => openModal(item.ticker)}
                       className="hover:bg-gray-800/40 transition-colors cursor-pointer group"
                     >
-                      <td className="px-6 py-4">
+                      <td className="px-4 md:px-6 py-4">
                         <Badge variant="info" className="group-hover:ring-1 group-hover:ring-indigo-500/50 transition-all">
                           {item.ticker}
                         </Badge>
                       </td>
-                      <td className="px-6 py-4 text-right font-mono text-gray-200">
+                      <td className="px-4 md:px-6 py-4 text-right font-mono text-gray-200">
                         {loadingPrices ? (
                           <span className="inline-block w-16 h-4 bg-gray-800 animate-pulse rounded" />
                         ) : p?.price != null ? fmt(p.price) : (
                           <span className="text-gray-600">—</span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      {/* Change — hidden on mobile */}
+                      <td className="hidden sm:table-cell px-4 md:px-6 py-4 text-right">
                         {loadingPrices ? (
                           <span className="inline-block w-12 h-4 bg-gray-800 animate-pulse rounded" />
                         ) : p?.change_pct != null ? (
@@ -146,14 +143,17 @@ export default function WatchlistPage() {
                           </span>
                         ) : <span className="text-gray-600">—</span>}
                       </td>
-                      <td className="px-6 py-4 flex justify-center">
-                        {loadingPrices ? (
-                          <span className="inline-block w-36 h-4 bg-gray-800 animate-pulse rounded" />
-                        ) : p?.high_52w != null && p?.low_52w != null && p?.price != null ? (
-                          <PriceBar high={p.high_52w} low={p.low_52w} current={p.price} />
-                        ) : <span className="text-gray-600 text-xs">—</span>}
+                      {/* 52W Range — hidden on mobile */}
+                      <td className="hidden sm:table-cell px-4 md:px-6 py-4">
+                        <div className="flex justify-center">
+                          {loadingPrices ? (
+                            <span className="inline-block w-36 h-4 bg-gray-800 animate-pulse rounded" />
+                          ) : p?.high_52w != null && p?.low_52w != null && p?.price != null ? (
+                            <PriceBar high={p.high_52w} low={p.low_52w} current={p.price} />
+                          ) : <span className="text-gray-600 text-xs">—</span>}
+                        </div>
                       </td>
-                      <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
+                      <td className="px-4 md:px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
                         <Button
                           variant="ghost"
                           size="sm"
@@ -170,22 +170,21 @@ export default function WatchlistPage() {
               </tbody>
             </table>
           </div>
-          <div className="px-6 py-3 border-t border-gray-800 flex items-center justify-between">
-            <p className="text-xs text-gray-600">Prices auto-refresh every 30 seconds · Click any row to view details</p>
+          <div className="px-4 md:px-6 py-3 border-t border-gray-800 flex items-center justify-between gap-2">
+            <p className="text-xs text-gray-600">Prices auto-refresh every 30s · Click row for details</p>
             {pricesError && (
-              <p className="text-xs text-amber-500">Unable to load live prices — check the analytics service</p>
+              <p className="text-xs text-amber-500">Unable to load live prices</p>
             )}
           </div>
         </Card>
       )}
 
-      {/* Ticker detail modal */}
       {selectedTicker && (
         <TickerDetailModal
           ticker={selectedTicker}
           period={modalPeriod}
           onPeriodChange={setModalPeriod}
-          onClose={closeModal}
+          onClose={() => setSelectedTicker(null)}
         />
       )}
     </div>

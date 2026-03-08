@@ -80,7 +80,7 @@ export default function DashboardPage() {
         </Card>
       ) : loadingMetrics ? (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="h-20 bg-gray-900 rounded-xl border border-gray-800 animate-pulse" />
             ))}

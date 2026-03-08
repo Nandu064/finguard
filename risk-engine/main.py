@@ -1,7 +1,19 @@
+import json
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.router import router as v1_router
 from app.config import settings
+
+
+def _parse_origins(raw: str) -> list[str]:
+    """Accept comma-separated or JSON-array ALLOWED_ORIGINS env var."""
+    raw = raw.strip()
+    if raw.startswith("["):
+        origins = json.loads(raw)
+    else:
+        origins = [o.strip() for o in raw.split(",") if o.strip()]
+    return [o.rstrip("/") for o in origins]
+
 
 app = FastAPI(
     title="FinGuard Risk Engine",
@@ -13,7 +25,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.ALLOWED_ORIGINS,
+    allow_origins=_parse_origins(settings.ALLOWED_ORIGINS),
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],

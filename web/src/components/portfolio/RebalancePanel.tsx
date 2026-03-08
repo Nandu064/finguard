@@ -17,7 +17,6 @@ interface RebalancePanelProps {
 export function RebalancePanel({ holdings, portfolioValue }: RebalancePanelProps) {
   const { fmt } = useCurrency()
   const tickers = holdings.map((h) => h.ticker)
-  // Equal weight as default target
   const equalPct = holdings.length > 0 ? 100 / holdings.length : 0
   const [weights, setWeights] = useState<Record<string, string>>(
     Object.fromEntries(tickers.map((t) => [t, equalPct.toFixed(1)]))
@@ -55,22 +54,22 @@ export function RebalancePanel({ holdings, portfolioValue }: RebalancePanelProps
         <span className={cn('text-xs font-mono font-medium px-2 py-1 rounded',
           isValid ? 'text-emerald-400 bg-emerald-900/20' : 'text-amber-400 bg-amber-900/20'
         )}>
-          {totalWeight.toFixed(1)}% / 100%
+          {totalWeight.toFixed(1)}%
         </span>
       </div>
 
       {/* Weight inputs */}
       <div className="space-y-2 mb-4">
         {tickers.map((ticker) => (
-          <div key={ticker} className="flex items-center gap-3">
-            <span className="text-xs font-medium text-gray-400 w-14 shrink-0">{ticker}</span>
+          <div key={ticker} className="flex items-center gap-2">
+            <span className="text-xs font-medium text-gray-400 w-12 shrink-0">{ticker}</span>
             <div className="flex-1 bg-gray-800 rounded-lg h-1.5 overflow-hidden">
               <div
                 className="h-full bg-indigo-500 transition-all"
                 style={{ width: `${Math.min(parseFloat(weights[ticker] || '0'), 100)}%` }}
               />
             </div>
-            <div className="relative w-20 shrink-0">
+            <div className="relative w-16 shrink-0">
               <input
                 type="number"
                 min="0"
@@ -111,46 +110,51 @@ export function RebalancePanel({ holdings, portfolioValue }: RebalancePanelProps
               Portfolio value: <span className="text-gray-200 font-medium">{fmt(result.total_value)}</span>
             </p>
           </div>
-          <table className="w-full text-xs">
-            <thead>
-              <tr className="border-b border-gray-800 text-gray-500">
-                <th className="px-3 py-2 text-left">Ticker</th>
-                <th className="px-3 py-2 text-right">Current</th>
-                <th className="px-3 py-2 text-right">Target</th>
-                <th className="px-3 py-2 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-800/50">
-              {result.suggestions.map((s) => {
-                const isBuy = s.shares_delta > 0.001
-                const isSell = s.shares_delta < -0.001
-                return (
-                  <tr key={s.ticker}>
-                    <td className="px-3 py-2 font-medium text-gray-200">{s.ticker}</td>
-                    <td className="px-3 py-2 text-right text-gray-400">{s.current_weight_pct.toFixed(1)}%</td>
-                    <td className="px-3 py-2 text-right text-gray-400">{s.target_weight_pct.toFixed(1)}%</td>
-                    <td className="px-3 py-2 text-right">
-                      {isBuy ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
-                          <TrendingUp className="w-3 h-3" />
-                          Buy {Math.abs(s.shares_delta).toFixed(3)} ({fmt(s.trade_value)})
-                        </span>
-                      ) : isSell ? (
-                        <span className="inline-flex items-center gap-1 text-red-400 font-medium">
-                          <TrendingDown className="w-3 h-3" />
-                          Sell {Math.abs(s.shares_delta).toFixed(3)} ({fmt(s.trade_value)})
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-gray-500">
-                          <Minus className="w-3 h-3" /> Hold
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="border-b border-gray-800 text-gray-500">
+                  <th className="px-3 py-2 text-left">Ticker</th>
+                  {/* Current + Target hidden on mobile to give Action more room */}
+                  <th className="hidden sm:table-cell px-3 py-2 text-right">Current</th>
+                  <th className="hidden sm:table-cell px-3 py-2 text-right">Target</th>
+                  <th className="px-3 py-2 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-800/50">
+                {result.suggestions.map((s) => {
+                  const isBuy  = s.shares_delta >  0.001
+                  const isSell = s.shares_delta < -0.001
+                  return (
+                    <tr key={s.ticker}>
+                      <td className="px-3 py-2 font-medium text-gray-200">{s.ticker}</td>
+                      <td className="hidden sm:table-cell px-3 py-2 text-right text-gray-400">{s.current_weight_pct.toFixed(1)}%</td>
+                      <td className="hidden sm:table-cell px-3 py-2 text-right text-gray-400">{s.target_weight_pct.toFixed(1)}%</td>
+                      <td className="px-3 py-2 text-right">
+                        {isBuy ? (
+                          <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
+                            <TrendingUp className="w-3 h-3 shrink-0" />
+                            <span>Buy {Math.abs(s.shares_delta).toFixed(2)}</span>
+                            <span className="hidden sm:inline">({fmt(s.trade_value)})</span>
+                          </span>
+                        ) : isSell ? (
+                          <span className="inline-flex items-center gap-1 text-red-400 font-medium">
+                            <TrendingDown className="w-3 h-3 shrink-0" />
+                            <span>Sell {Math.abs(s.shares_delta).toFixed(2)}</span>
+                            <span className="hidden sm:inline">({fmt(s.trade_value)})</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-gray-500">
+                            <Minus className="w-3 h-3" /> Hold
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </Card>

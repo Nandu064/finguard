@@ -38,24 +38,24 @@ export function HoldingsTable({ portfolioId }: { portfolioId: string }) {
 
   return (
     <Card padding="none">
-      <div className="px-6 py-4 border-b border-gray-800 flex items-center justify-between">
+      <div className="px-4 md:px-6 py-4 border-b border-gray-800 flex items-center justify-between">
         <div>
           <h2 className="text-base font-semibold text-gray-100">Holdings</h2>
           <p className="text-xs text-gray-500 mt-0.5">{holdings.length} position{holdings.length !== 1 ? 's' : ''}</p>
         </div>
-        <span className="text-xs text-gray-600">Prices refresh every 30s</span>
+        <span className="text-xs text-gray-600 hidden sm:block">Prices refresh every 30s</span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-800">
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Ticker</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Shares</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Price</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Change</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Market Value</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Cost Basis</th>
-              <th className="px-6 py-3" />
+              <th className="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Ticker</th>
+              <th className="px-4 md:px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Shares</th>
+              <th className="px-4 md:px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Price</th>
+              <th className="hidden sm:table-cell px-4 md:px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Change</th>
+              <th className="px-4 md:px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Value</th>
+              <th className="hidden md:table-cell px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Cost Basis</th>
+              <th className="px-4 md:px-6 py-3" />
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-800/50">
@@ -66,18 +66,18 @@ export function HoldingsTable({ portfolioId }: { portfolioId: string }) {
 
               return (
                 <tr key={h._id} className="hover:bg-gray-800/30 transition-colors">
-                  <td className="px-6 py-3">
+                  <td className="px-4 md:px-6 py-3">
                     <Badge variant="info">{h.ticker}</Badge>
                   </td>
-                  <td className="px-6 py-3 text-right text-gray-300 font-mono">
+                  <td className="px-4 md:px-6 py-3 text-right text-gray-300 font-mono">
                     {h.shares.toLocaleString()}
                   </td>
-                  <td className="px-6 py-3 text-right font-mono text-gray-200">
+                  <td className="px-4 md:px-6 py-3 text-right font-mono text-gray-200">
                     {loadingPrices ? (
                       <span className="text-gray-600">—</span>
                     ) : p?.price ? fmt(p.price) : '—'}
                   </td>
-                  <td className="px-6 py-3 text-right">
+                  <td className="hidden sm:table-cell px-4 md:px-6 py-3 text-right">
                     {p?.change_pct != null ? (
                       <span className={cn('inline-flex items-center gap-1 text-xs font-medium',
                         isUp ? 'text-emerald-400' : 'text-red-400'
@@ -87,13 +87,13 @@ export function HoldingsTable({ portfolioId }: { portfolioId: string }) {
                       </span>
                     ) : <span className="text-gray-600">—</span>}
                   </td>
-                  <td className="px-6 py-3 text-right font-mono text-gray-300">
+                  <td className="px-4 md:px-6 py-3 text-right font-mono text-gray-300">
                     {marketValue != null ? fmt(marketValue) : '—'}
                   </td>
-                  <td className="px-6 py-3 text-right text-gray-400">
+                  <td className="hidden md:table-cell px-6 py-3 text-right text-gray-400">
                     {h.averageCostBasis ? fmt(h.averageCostBasis) : '—'}
                   </td>
-                  <td className="px-6 py-3 text-right">
+                  <td className="px-4 md:px-6 py-3 text-right">
                     <Button
                       variant="ghost"
                       size="sm"
