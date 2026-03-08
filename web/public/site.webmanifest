@@ -1,0 +1,21 @@
+{
+  "name": "FinGuard — Portfolio Risk Analytics",
+  "short_name": "FinGuard",
+  "description": "Institutional-grade stock portfolio risk analytics. Free forever.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030712",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance", "productivity"],
+  "lang": "en",
+  "orientation": "portrait-primary",
+  "scope": "/"
+}

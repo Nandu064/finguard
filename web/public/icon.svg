@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#3730a3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect width="100" height="100" rx="22" fill="url(#bg)"/>
+
+  <!-- Shield outline (financial protection theme) -->
+  <path d="M50 16 L24 28 L24 50 C24 65 35 77 50 83 C65 77 76 65 76 50 L76 28 Z"
+        fill="white" fill-opacity="0.10" stroke="white" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Ascending bar chart inside shield -->
+  <rect x="30" y="58" width="8"  height="16" rx="2" fill="white" fill-opacity="0.60"/>
+  <rect x="42" y="48" width="8"  height="26" rx="2" fill="white" fill-opacity="0.78"/>
+  <rect x="54" y="40" width="8"  height="34" rx="2" fill="white" fill-opacity="0.92"/>
+
+  <!-- Trend line connecting bar tops -->
+  <polyline points="34,55 46,45 58,37 68,30"
+            stroke="#a5b4fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Live indicator dot at top-right of trend line -->
+  <circle cx="68" cy="30" r="5.5" fill="#a5b4fc"/>
+  <circle cx="68" cy="30" r="3"   fill="white"/>
+</svg>
