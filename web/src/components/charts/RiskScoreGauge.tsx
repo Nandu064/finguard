@@ -60,7 +60,7 @@ export function RiskScoreGauge({ score }: RiskScoreGaugeProps) {
           paper_bgcolor: 'transparent',
           plot_bgcolor: 'transparent',
           height: 240,
-          margin: { t: 20, r: 20, b: 20, l: 20 },
+          margin: { t: 20, r: 35, b: 30, l: 35 },
           font: { color: '#e5e7eb' },
         }}
         config={{ responsive: true, displayModeBar: false }}

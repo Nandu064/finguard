@@ -53,7 +53,7 @@ export function CorrelationHeatmap({ tickers, matrix }: CorrelationHeatmapProps)
           paper_bgcolor: 'transparent',
           plot_bgcolor: 'transparent',
           font: { color: '#e5e7eb', size: 12 },
-          margin: { t: 10, r: 10, b: 40, l: 60 },
+          margin: { t: 40, r: 60, b: 40, l: 60 },
           height: 360,
           annotations,
           xaxis: { tickfont: { color: '#9ca3af' } },

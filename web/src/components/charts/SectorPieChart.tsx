@@ -29,6 +29,8 @@ export function SectorPieChart({ allocation }: SectorPieChartProps) {
             hole: 0.5,
             marker: { colors: SECTOR_COLORS },
             textinfo: 'label+percent',
+            textposition: 'outside',
+            automargin: true,
             textfont: { color: '#e5e7eb', size: 11 },
             hovertemplate: '<b>%{label}</b><br>%{value:.1f}%<extra></extra>',
           },
@@ -37,8 +39,8 @@ export function SectorPieChart({ allocation }: SectorPieChartProps) {
           paper_bgcolor: 'transparent',
           plot_bgcolor: 'transparent',
           font: { color: '#e5e7eb' },
-          margin: { t: 10, r: 10, b: 10, l: 10 },
-          height: 320,
+          margin: { t: 40, r: 40, b: 40, l: 40 },
+          height: 340,
           showlegend: false,
         }}
         config={{ responsive: true, displayModeBar: false }}

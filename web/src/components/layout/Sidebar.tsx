@@ -47,8 +47,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
         )}
       >
-        {/* Logo */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-800">
+        {/* Logo — h-16 matches the Topbar height so borders align cleanly */}
+        <div className="flex items-center justify-between px-6 h-16 border-b border-gray-800">
           <div className="flex items-center gap-2.5">
             <div className="flex items-center justify-center w-8 h-8 bg-indigo-600 rounded-lg">
               <TrendingUp className="w-4 h-4 text-white" />
